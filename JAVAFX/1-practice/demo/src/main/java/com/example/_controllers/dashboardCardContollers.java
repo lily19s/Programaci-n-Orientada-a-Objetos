@@ -2,12 +2,16 @@ package com.example._controllers;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+
+import com.example._core.ColorUtil;
 import com.example._enums.Status;
-import javafx.application.Platform;
-import javafx.scene.control.ComboBox;
+import com.example._models.Category;
 import com.example._models.DashboardTask;
 import com.example.mainController;
+
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 
 public class dashboardCardContollers {
@@ -17,6 +21,9 @@ public class dashboardCardContollers {
 
     @FXML
     private Label assigneeAvatar, assigneeName;
+
+    @FXML
+    private Label categoryTag;
 
      @FXML
     private ComboBox<Status> statusBox;
@@ -36,6 +43,16 @@ public class dashboardCardContollers {
 
         statusBox.setValue(task.getStatus());
 
+        
+        Category category = task.getCategory();
+        if (category == null) {
+            categoryTag.setText("Sin categoría");
+            categoryTag.getStyleClass().add("no-category");
+        } else {
+            categoryTag.setText(category.getName());
+            categoryTag.setStyle(ColorUtil.tintStyle(category.getColor()));
+        }
+
        
         if (task.getAssignee() == null) {
             assigneeAvatar.setText("?");
@@ -45,6 +62,11 @@ public class dashboardCardContollers {
         } else {
             assigneeAvatar.setText(task.getAssignee().getInitials());
             assigneeName.setText(task.getAssignee().getName());
+
+         
+            if (category != null) {
+                assigneeAvatar.setStyle(ColorUtil.tintStyle(category.getColor()));
+            }
         }
 
         this.title.setText(task.getTitle());

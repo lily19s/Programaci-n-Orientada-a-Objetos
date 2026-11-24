@@ -1,6 +1,8 @@
 package com.example._core;
 
 import java.util.ArrayList;
+
+import com.example._models.Category;
 import com.example._models.DashboardTask;
 import com.example._models.TeamMember;
 
@@ -9,6 +11,8 @@ public class Data {
    public static ArrayList<DashboardTask> tasks = new ArrayList<>();
 
    public static ArrayList<TeamMember> members = new ArrayList<>();
+
+   public static ArrayList<Category> categories = new ArrayList<>();
 
    
    public static boolean emailExists(String email, TeamMember ignore) {
@@ -39,5 +43,35 @@ public class Data {
          }
       }
       members.remove(member);
+   }
+
+  
+   public static boolean categoryNameExists(String name, Category ignore) {
+      for (Category category : categories) {
+         if (category != ignore && category.getName().equalsIgnoreCase(name)) {
+            return true;
+         }
+      }
+      return false;
+   }
+
+   
+   public static int countTasksOf(Category category) {
+      int total = 0;
+      for (DashboardTask task : tasks) {
+         if (task.getCategory() == category) {
+            total++;
+         }
+      }
+      return total;
+   }
+
+   public static void removeCategory(Category category) {
+      for (DashboardTask task : tasks) {
+         if (task.getCategory() == category) {
+            task.setCategory(null);
+         }
+      }
+      categories.remove(category);
    }
 }

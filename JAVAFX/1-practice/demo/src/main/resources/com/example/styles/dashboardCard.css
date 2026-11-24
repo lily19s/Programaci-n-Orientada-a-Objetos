@@ -22,6 +22,11 @@
   -fx-text-fill: #673ab7;
 }
 
+.card .category-tag.no-category {
+  -fx-background-color: #eef0f4;
+  -fx-text-fill: #94a3b8;
+}
+
 .card .menu-dots {
   -fx-font-size: 18px;
   -fx-font-weight: bold;
@@ -161,4 +166,13 @@
 
 .card .assignee-name.unassigned {
   -fx-text-fill: #94a3b8;
+}
+
+.card .category-tag {
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-padding: 3px 10px;
+  -fx-background-radius: 6px;
+  -fx-background-color: #ede0fc;
+  -fx-text-fill: #673ab7;
 }

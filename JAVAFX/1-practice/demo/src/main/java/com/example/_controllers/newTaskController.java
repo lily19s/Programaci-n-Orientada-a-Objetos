@@ -1,16 +1,20 @@
 package com.example._controllers;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
 import java.util.Optional;
 
 import com.example._core.Data;
+import com.example._core.DataFile;
 import com.example._enums.Priority;
 import com.example._enums.Status;
+import com.example._models.Category;
 import com.example._models.DashboardTask;
 import com.example._models.TeamMember;
 import com.example.mainController;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -41,6 +45,9 @@ public class newTaskController {
 
     @FXML
     private ComboBox<String> assigneeBox;
+
+    @FXML
+    private ComboBox<String> categoryBox;
   
 
     private DashboardTask editTask;
@@ -61,6 +68,13 @@ public class newTaskController {
             assigneeBox.getItems().add(member.toString());
         }
         assigneeBox.getSelectionModel().select(0);
+
+        
+        categoryBox.getItems().add("Sin categoría");
+        for (Category category : Data.categories) {
+            categoryBox.getItems().add(category.getName());
+        }
+        categoryBox.getSelectionModel().select(0);
 
         deleteButton.setVisible(false);
         deleteButton.setManaged(false);
@@ -93,6 +107,9 @@ public class newTaskController {
 
        
         assigneeBox.getSelectionModel().select(Data.members.indexOf(task.getAssignee()) + 1);
+
+        
+        categoryBox.getSelectionModel().select(Data.categories.indexOf(task.getCategory()) + 1);
 
         deleteButton.setVisible(true);
         deleteButton.setManaged(true);
@@ -129,11 +146,24 @@ public class newTaskController {
         int position = assigneeBox.getSelectionModel().getSelectedIndex();
         TeamMember assignee = (position <= 0) ? null : Data.members.get(position - 1);
 
+        int categoryPosition = categoryBox.getSelectionModel().getSelectedIndex();
+        Category category = (categoryPosition <= 0) ? null : Data.categories.get(categoryPosition - 1);
+
         if (editTask == null) {
 
             DashboardTask newTask = new DashboardTask(title, description, date, 0, 0, priority, status);
             newTask.setAssignee(assignee);
+            newTask.setCategory(category);
             Data.tasks.add(newTask);
+
+            try {
+
+                DataFile.saveTask(Data.tasks);
+                
+            } catch (IOException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+            
         } 
         else {
             editTask.setTitle(title);
@@ -142,6 +172,7 @@ public class newTaskController {
             editTask.setDate(date);
             editTask.setStatus(status);
             editTask.setAssignee(assignee);
+            editTask.setCategory(category);
         }
 
         goBack();

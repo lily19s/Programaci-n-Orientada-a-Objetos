@@ -1,22 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ColorPicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@styles/dashboard.css" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <VBox prefHeight="200.0" prefWidth="100.0">
+<ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" styleClass="settings-scroll" stylesheets="@styles/settings.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example._controllers.settingsController">
+   <content>
+      <VBox styleClass="settings-view">
          <children>
-            <HBox prefHeight="100.0" prefWidth="200.0" styleClass="pending">
+            <HBox styleClass="settings-header">
                <children>
-                  <Label text="Configuración" />
+                  <Label styleClass="settings-title" text="Categorías" />
+                  <Label fx:id="totalCategories" styleClass="settings-count" text="0" />
+               </children>
+            </HBox>
+            <HBox styleClass="settings-body" VBox.vgrow="ALWAYS">
+               <children>
+                  <VBox styleClass="settings-panel" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="panel-title" text="Categorías registradas" />
+                        <Label fx:id="emptyLabel" styleClass="empty-label" text="Aún no hay categorías. Crea la primera con el formulario." wrapText="true" />
+                        <VBox fx:id="categoriesContainer" styleClass="categories-container" />
+                     </children>
+                  </VBox>
+                  <VBox maxWidth="380.0" minWidth="380.0" prefWidth="380.0" styleClass="settings-panel">
+                     <children>
+                        <Label fx:id="editorTitle" styleClass="panel-title" text="Nueva categoría" />
+                        <Label styleClass="field-label" text="Nombre" />
+                        <TextField fx:id="nameField" promptText="Ej. Diseño" styleClass="settings-input" />
+                        <Label styleClass="field-label" text="Color" />
+                        <ColorPicker fx:id="colorPicker" styleClass="settings-color" />
+                        <Label styleClass="field-label" text="Vista previa de la Card" />
+                        <VBox fx:id="previewBox" styleClass="preview-box" />
+                        <HBox styleClass="settings-buttons">
+                           <children>
+                              <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#cancel" styleClass="btn-settings-cancel" text="Cancelar" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button fx:id="saveButton" mnemonicParsing="false" onAction="#save" styleClass="btn-settings-save" text="Agregar categoría" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
                </children>
             </HBox>
          </children>
       </VBox>
-      <VBox prefHeight="200.0" prefWidth="100.0" />
-      <VBox prefHeight="200.0" prefWidth="100.0" />
-   </children>
-</HBox>
+   </content>
+</ScrollPane>

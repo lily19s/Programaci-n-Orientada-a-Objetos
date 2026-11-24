@@ -67,6 +67,13 @@
                               </VBox>
                            </children>
                         </HBox>
+
+                        <VBox prefWidth="190.0">
+                           <children>
+                              <Label text="Categoría" />
+                              <ComboBox fx:id="categoryBox" prefWidth="190.0" />
+                           </children>
+                        </VBox>
                      </children>
                   </VBox>
                </children>

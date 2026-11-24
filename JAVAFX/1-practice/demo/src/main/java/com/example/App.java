@@ -82,8 +82,7 @@ public class App extends Application {
         Data.tasks.add(test3);
         Data.tasks.add(test4);
 
-
-         launch();
+       launch();
 
     }
 

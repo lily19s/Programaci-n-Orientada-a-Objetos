@@ -15,6 +15,7 @@ public class DashboardTask {
     private Priority priority;
     private Status status;
     private TeamMember assignee;
+    private Category category;
 
     //constructor
     public DashboardTask(String title, String description, Date date, int userID, int categoryID, Priority priority, Status status) {
@@ -94,6 +95,14 @@ public class DashboardTask {
 
     public void setAssignee(TeamMember assignee) {
         this.assignee = assignee;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     @Override

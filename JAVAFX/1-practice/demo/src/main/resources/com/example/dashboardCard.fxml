@@ -8,6 +8,7 @@
 
 <VBox onMouseClicked="#editTask" styleClass="card" stylesheets="@styles/dashboardCard.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example._controllers.dashboardCardContollers">
    <children>
+      <Label fx:id="categoryTag" styleClass="category-tag" text="Categoría" />
       <VBox styleClass="card-content">
          <children>
             <Label fx:id="title" styleClass="card-title" text="Título" />

@@ -1,0 +1,59 @@
+.category-card {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 10px;
+    -fx-border-color: #e3e8ee;
+    -fx-border-radius: 10px;
+    -fx-padding: 12px 14px;
+    -fx-spacing: 12px;
+    -fx-alignment: center-left;
+}
+
+.category-dot {
+    -fx-min-width: 20px;
+    -fx-min-height: 20px;
+    -fx-pref-width: 20px;
+    -fx-pref-height: 20px;
+    -fx-background-color: #7C3AED;
+    -fx-background-radius: 50px;
+}
+
+.category-info {
+    -fx-spacing: 2px;
+}
+
+.category-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e1e2d;
+}
+
+.category-tasks {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6e6e7d;
+}
+
+.category-code {
+    -fx-font-size: 12px;
+    -fx-text-fill: #94a3b8;
+}
+
+.category-card .button {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 6px 14px;
+    -fx-cursor: hand;
+}
+
+.btn-category-edit {
+    -fx-background-color: #eff6ff;
+    -fx-text-fill: #1d4ed8;
+    -fx-border-color: #bfdbfe;
+}
+
+.btn-category-delete {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #b91c1c;
+    -fx-border-color: #fecaca;
+}

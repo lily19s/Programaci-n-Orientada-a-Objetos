@@ -1,0 +1,4 @@
+Clean room|Clean the room and organize the desk|HIGH|Fri Nov 20 09:42:21 CST 2026|Pendiente|2|1
+Feed the dogs|Feed the dogs and walk them|LOW|Fri Nov 20 09:42:21 CST 2026|En progreso|3|2
+Wash the dishes|Wash the dishes and put them away|MEDIUM|Fri Nov 20 09:42:21 CST 2026|Completada|4|3
+Do investigation homework|Do investigation homework and submit it|MEDIUM|Fri Nov 20 09:42:21 CST 2026|Pendiente|4|3

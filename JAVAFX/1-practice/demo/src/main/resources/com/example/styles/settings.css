@@ -1,0 +1,121 @@
+.settings-scroll {
+  -fx-background-color: transparent;
+  -fx-background: rgb(245, 246, 250);
+  -fx-padding: 0;
+}
+
+.settings-scroll > .viewport {
+  -fx-background-color: rgb(245, 246, 250);
+}
+
+.settings-view {
+  -fx-padding: 20px;
+  -fx-spacing: 20px;
+}
+
+.settings-header {
+  -fx-alignment: center-left;
+  -fx-spacing: 12px;
+}
+
+.settings-title {
+  -fx-font-size: 20px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #122543;
+}
+
+.settings-count {
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: white;
+  -fx-alignment: center;
+  -fx-min-width: 26px;
+  -fx-min-height: 26px;
+  -fx-pref-width: 26px;
+  -fx-pref-height: 26px;
+  -fx-background-color: #1b79f2;
+  -fx-background-radius: 50px;
+}
+
+.settings-body {
+  -fx-spacing: 20px;
+  -fx-alignment: top-left;
+}
+
+.settings-panel {
+  -fx-background-color: white;
+  -fx-background-radius: 12px;
+  -fx-padding: 20px;
+  -fx-spacing: 10px;
+  -fx-effect: dropshadow(gaussian, #0000001a, 8, 0, 0, 2);
+}
+
+.panel-title {
+  -fx-font-size: 16px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1e1e2d;
+}
+
+.field-label {
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #475569;
+}
+
+.settings-input {
+  -fx-background-color: white;
+  -fx-background-radius: 8px;
+  -fx-border-color: #cbd5e1;
+  -fx-border-radius: 8px;
+  -fx-font-size: 13px;
+  -fx-pref-height: 38px;
+}
+
+.settings-input:focused {
+  -fx-border-color: #2563eb;
+}
+
+.settings-color {
+  -fx-pref-height: 38px;
+  -fx-pref-width: 200px;
+}
+
+.preview-box {
+  -fx-background-color: #f5f6fa;
+  -fx-background-radius: 10px;
+  -fx-padding: 16px;
+}
+
+.settings-buttons {
+  -fx-alignment: center-left;
+  -fx-padding: 10px 0 0 0;
+}
+
+.settings-buttons .button {
+  -fx-font-size: 13px;
+  -fx-font-weight: bold;
+  -fx-background-radius: 8px;
+  -fx-border-radius: 8px;
+  -fx-padding: 9px 20px;
+  -fx-cursor: hand;
+}
+
+.btn-settings-cancel {
+  -fx-background-color: #ffffff;
+  -fx-text-fill: #334155;
+  -fx-border-color: #cbd5e1;
+}
+
+.btn-settings-save {
+  -fx-background-color: #2563eb;
+  -fx-text-fill: #ffffff;
+}
+
+.categories-container {
+  -fx-spacing: 10px;
+}
+
+.empty-label {
+  -fx-font-size: 14px;
+  -fx-text-fill: #94a3b8;
+}
