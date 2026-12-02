@@ -1,22 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@styles/dashboard.css" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <VBox prefHeight="200.0" prefWidth="100.0">
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="mytasks-scroll" stylesheets="@styles/myTasks.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example._controllers.myTasksController">
+   <content>
+      <VBox spacing="18.0" styleClass="mytasks-view">
+         <padding>
+            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+         </padding>
          <children>
-            <HBox prefHeight="100.0" prefWidth="200.0" styleClass="pending">
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="mytasks-header">
                <children>
-                  <Label text="Mis Tareas" />
+                  <VBox spacing="2.0">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label styleClass="mytasks-title" text="Mis tareas" />
+                              <Label fx:id="totalTasks" alignment="CENTER" minWidth="26.0" minHeight="26.0" styleClass="mytasks-count" text="0" />
+                           </children>
+                        </HBox>
+                        <Label styleClass="mytasks-subtitle" text="Busca, filtra y ordena las tareas del equipo" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
                </children>
             </HBox>
+            <VBox spacing="14.0" styleClass="filters-card">
+               <padding>
+                  <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                     <children>
+                        <Button minHeight="38.0" mnemonicParsing="false" onAction="#clearFilters" styleClass="btn-clear" text="Limpiar filtros" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="BOTTOM_LEFT" spacing="12.0">
+                     <children>
+                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="filter-label" text="Estado" />
+                              <ComboBox fx:id="statusBox" maxWidth="Infinity" minHeight="36.0" styleClass="filter-combo" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="filter-label" text="Prioridad" />
+                              <ComboBox fx:id="priorityBox" maxWidth="Infinity" minHeight="36.0" styleClass="filter-combo" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="filter-label" text="Categoría" />
+                              <ComboBox fx:id="categoryBox" maxWidth="Infinity" minHeight="36.0" styleClass="filter-combo" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="filter-label" text="Responsable" />
+                              <ComboBox fx:id="assigneeBox" maxWidth="Infinity" minHeight="36.0" styleClass="filter-combo" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="filter-label" text="Ordenar por" />
+                              <ComboBox fx:id="sortBox" maxWidth="Infinity" minHeight="36.0" styleClass="filter-combo" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <Label fx:id="resultLabel" styleClass="result-label" text="Mostrando 0 de 0 tareas" />
+            <Label fx:id="emptyLabel" alignment="CENTER" maxWidth="Infinity" styleClass="empty-label" text="No se encontraron tareas con los criterios seleccionados." wrapText="true" />
+            <GridPane fx:id="tasksContainer" hgap="16.0" styleClass="tasks-container" vgap="16.0" VBox.vgrow="ALWAYS">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+               </columnConstraints>
+            </GridPane>
          </children>
       </VBox>
-      <VBox prefHeight="200.0" prefWidth="100.0" />
-      <VBox prefHeight="200.0" prefWidth="100.0" />
-   </children>
-</HBox>
+   </content>
+</ScrollPane>

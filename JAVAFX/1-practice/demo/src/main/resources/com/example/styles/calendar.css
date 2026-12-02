@@ -1,0 +1,141 @@
+.calendar-view {
+  -fx-background-color: #f5f6fa;
+}
+
+.calendar-card, .day-panel {
+  -fx-background-color: white;
+  -fx-background-radius: 14px;
+  -fx-border-color: #e3e8ee;
+  -fx-border-radius: 14px;
+  -fx-padding: 18px;
+}
+
+.month-title, .panel-title {
+  -fx-font-size: 20px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #122543;
+}
+
+.month-summary {
+  -fx-font-size: 13px;
+  -fx-text-fill: #64748b;
+}
+
+.nav-btn, .today-btn {
+  -fx-background-color: #eef2f7;
+  -fx-text-fill: #334155;
+  -fx-font-weight: bold;
+  -fx-background-radius: 8px;
+  -fx-padding: 7px 12px;
+  -fx-cursor: hand;
+}
+
+.nav-btn:hover {
+  -fx-background-color: #dbe4ef;
+}
+
+.today-btn {
+  -fx-background-color: #1b79f2;
+  -fx-text-fill: white;
+}
+
+.jump-box {
+  -fx-pref-height: 34px;
+  -fx-font-size: 13px;
+}
+
+.legend-pending { -fx-text-fill: #1b79f2; -fx-font-size: 12px; }
+.legend-done    { -fx-text-fill: #16a34a; -fx-font-size: 12px; }
+.legend-overdue { -fx-text-fill: #dc2626; -fx-font-size: 12px; }
+
+.weekday-label {
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #64748b;
+}
+
+.day-cell {
+  -fx-padding: 4px 5px 4px 5px;
+  -fx-background-color: #f8fafc;
+  -fx-background-radius: 10px;
+  -fx-border-color: #e8edf3;
+  -fx-border-radius: 10px;
+}
+
+.day-cell:hover {
+  -fx-background-color: #f1f5f9;
+  -fx-cursor: hand;
+}
+
+.day-cell .day-number {
+  -fx-font-size: 13px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #334155;
+}
+
+.day-empty, .day-empty:hover {
+  -fx-background-color: transparent;
+  -fx-border-color: transparent;
+  -fx-cursor: default;
+}
+
+.day-today {
+  -fx-border-color: #1b79f2;
+  -fx-border-width: 1.5px;
+}
+
+
+.day-selected {
+  -fx-background-color: #e0edff;
+  -fx-border-color: #1b79f2;
+  -fx-border-width: 2px;
+}
+
+.chip {
+  -fx-font-size: 10px;
+  -fx-padding: 0 5px 0 5px;
+  -fx-background-radius: 5px;
+}
+
+.chip-pending { -fx-background-color: #dbeafe; -fx-text-fill: #1d4ed8; }
+.chip-done    { -fx-background-color: #dcfce7; -fx-text-fill: #166534; }
+.chip-overdue { -fx-background-color: #fee2e2; -fx-text-fill: #b91c1c; -fx-font-weight: bold; }
+
+.chip-more {
+  -fx-font-size: 11px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1b79f2;
+  -fx-background-color: #e0edff;
+  -fx-background-radius: 5px;
+  -fx-padding: 0 5px 0 5px;
+}
+
+.empty-label {
+  -fx-font-size: 13px;
+  -fx-text-fill: #94a3b8;
+}
+
+.panel-scroll {
+  -fx-background-color: transparent;
+  -fx-background: transparent;
+  -fx-padding: 0;
+}
+
+.panel-scroll .viewport {
+  -fx-background-color: transparent;
+}
+
+.overdue-card {
+  -fx-border-color: #dc2626;
+  -fx-border-width: 1.5px;
+  -fx-border-radius: 12px;
+}
+
+.overdue-badge {
+  -fx-background-color: #fee2e2;
+  -fx-text-fill: #b91c1c;
+  -fx-font-size: 11px;
+  -fx-font-weight: bold;
+  -fx-padding: 2px 8px;
+  -fx-background-radius: 6px;
+}

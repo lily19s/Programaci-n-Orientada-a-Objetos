@@ -5,6 +5,7 @@ import java.io.IOException;
 import com.example._core.Data;
 import com.example._enums.Status;
 import com.example._models.DashboardTask;
+import com.example.mainController;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -31,6 +32,8 @@ public class dashboardController {
         setupDropTarget(containerInProgress, Status.INPROGRESS);
         setupDropTarget(containerCompleted, Status.COMPLETED);
 
+        mainController.instance.setSearchHandler(this::buildCards);
+
         buildCards();
     }
 
@@ -40,7 +43,15 @@ public class dashboardController {
         containerInProgress.getChildren().clear();
         containerCompleted.getChildren().clear();
 
+        String text = mainController.instance.getSearchText();
+
         for (DashboardTask task : Data.tasks) {
+
+            if (!text.isEmpty()
+                    && (task.getTitle() == null || !task.getTitle().toLowerCase().contains(text))) {
+                continue;
+            }
+
             try {
 
                 FXMLLoader loader = new FXMLLoader(

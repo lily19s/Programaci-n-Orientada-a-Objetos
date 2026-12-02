@@ -1,0 +1,127 @@
+.mytasks-scroll {
+  -fx-background-color: transparent;
+  -fx-background: #f5f6fa;
+  -fx-padding: 0;
+}
+
+.mytasks-scroll .viewport {
+  -fx-background-color: #f5f6fa;
+}
+
+.mytasks-view {
+  -fx-padding: 20px;
+  -fx-spacing: 16px;
+}
+
+.mytasks-header {
+  -fx-alignment: center-left;
+  -fx-spacing: 12px;
+}
+
+.mytasks-title {
+  -fx-font-size: 20px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #122543;
+}
+
+.mytasks-count {
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: white;
+  -fx-alignment: center;
+  -fx-min-width: 26px;
+  -fx-min-height: 26px;
+  -fx-pref-width: 26px;
+  -fx-pref-height: 26px;
+  -fx-background-color: #1b79f2;
+  -fx-background-radius: 50px;
+}
+
+.mytasks-subtitle {
+  -fx-font-size: 13px;
+  -fx-text-fill: #64748b;
+}
+
+.filters-card {
+  -fx-background-color: white;
+  -fx-background-radius: 14px;
+  -fx-border-radius: 14px;
+  -fx-border-color: #e3e8ee;
+  -fx-padding: 16px;
+  -fx-spacing: 14px;
+}
+
+.filters-row {
+  -fx-alignment: bottom-left;
+  -fx-spacing: 12px;
+}
+
+.filter-group {
+  -fx-spacing: 6px;
+}
+
+.filter-label {
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #475569;
+}
+
+.filter-search {
+  -fx-pref-height: 38px;
+  -fx-background-color: white;
+  -fx-background-radius: 8px;
+  -fx-border-color: #cbd5e1;
+  -fx-border-radius: 8px;
+  -fx-padding: 0 12px 0 12px;
+  -fx-font-size: 13px;
+}
+
+.filter-search:focused {
+  -fx-border-color: #1b79f2;
+}
+
+.filter-combo {
+  -fx-pref-height: 36px;
+  -fx-background-color: white;
+  -fx-background-radius: 8px;
+  -fx-border-color: #cbd5e1;
+  -fx-border-radius: 8px;
+  -fx-font-size: 13px;
+}
+
+.filter-combo:focused {
+  -fx-border-color: #1b79f2;
+}
+
+.btn-clear {
+  -fx-pref-height: 38px;
+  -fx-background-color: #ffffff;
+  -fx-text-fill: #334155;
+  -fx-border-color: #cbd5e1;
+  -fx-background-radius: 8px;
+  -fx-border-radius: 8px;
+  -fx-font-size: 13px;
+  -fx-font-weight: bold;
+  -fx-padding: 0 18px 0 18px;
+  -fx-cursor: hand;
+}
+
+.btn-clear:hover {
+  -fx-background-color: #f1f5f9;
+}
+
+.result-label {
+  -fx-font-size: 13px;
+  -fx-text-fill: #64748b;
+}
+
+.empty-label {
+  -fx-font-size: 15px;
+  -fx-text-fill: #94a3b8;
+  -fx-padding: 48px 0 0 0;
+}
+
+.tasks-container {
+  -fx-hgap: 16px;
+  -fx-vgap: 16px;
+}

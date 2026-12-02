@@ -25,16 +25,22 @@ public class dashboardCardContollers {
     @FXML
     private Label categoryTag;
 
-     @FXML
+    @FXML
     private ComboBox<Status> statusBox;
 
     private DashboardTask task;
 
-    @FXML 
-     
-    private void initialize(){
+    private Runnable onStatusChanged;
+
+    @FXML
+
+    private void initialize() {
         statusBox.getItems().setAll(Status.values());
-        statusBox.setOnMouseClicked (e -> e.consume());
+        statusBox.setOnMouseClicked(e -> e.consume());
+    }
+
+    public void setOnStatusChanged(Runnable onStatusChanged) {
+        this.onStatusChanged = onStatusChanged;
     }
 
     public void setTaskInfo(DashboardTask task) {
@@ -43,7 +49,6 @@ public class dashboardCardContollers {
 
         statusBox.setValue(task.getStatus());
 
-        
         Category category = task.getCategory();
         if (category == null) {
             categoryTag.setText("Sin categoría");
@@ -53,7 +58,6 @@ public class dashboardCardContollers {
             categoryTag.setStyle(ColorUtil.tintStyle(category.getColor()));
         }
 
-       
         if (task.getAssignee() == null) {
             assigneeAvatar.setText("?");
             assigneeName.setText("Sin asignar");
@@ -63,7 +67,6 @@ public class dashboardCardContollers {
             assigneeAvatar.setText(task.getAssignee().getInitials());
             assigneeName.setText(task.getAssignee().getName());
 
-         
             if (category != null) {
                 assigneeAvatar.setStyle(ColorUtil.tintStyle(category.getColor()));
             }
@@ -98,7 +101,6 @@ public class dashboardCardContollers {
         }
     }
 
-    
     @FXML
     private void editTask() {
         mainController.instance.showEditTask(task);
@@ -108,12 +110,19 @@ public class dashboardCardContollers {
     private void changeStatus() {
         Status newStatus = statusBox.getValue();
 
-         if (task == null || newStatus == null || newStatus == task.getStatus()) {
+        if (task == null || newStatus == null || newStatus == task.getStatus()) {
             return;
         }
 
         task.setStatus(newStatus);
 
-         Platform.runLater(() -> mainController.instance.showDashboard());
+        if (onStatusChanged != null) {
+
+            Platform.runLater(onStatusChanged);
+
+        } else {
+            Platform.runLater(() -> mainController.instance.showDashboard());
+        }
+
     }
 }

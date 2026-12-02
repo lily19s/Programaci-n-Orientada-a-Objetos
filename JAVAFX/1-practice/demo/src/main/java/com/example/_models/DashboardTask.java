@@ -1,11 +1,13 @@
 package com.example._models;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Date;
 
 import com.example._enums.Priority;
 import com.example._enums.Status;
 
-public class DashboardTask {
+public class DashboardTask implements Schedulable {
 
     private String title;
     private String description;
@@ -17,8 +19,9 @@ public class DashboardTask {
     private TeamMember assignee;
     private Category category;
 
-    //constructor
-    public DashboardTask(String title, String description, Date date, int userID, int categoryID, Priority priority, Status status) {
+    // constructor
+    public DashboardTask(String title, String description, Date date, int userID, int categoryID, Priority priority,
+            Status status) {
         this.categoryID = categoryID;
         this.date = date;
         this.description = description;
@@ -32,7 +35,7 @@ public class DashboardTask {
         this(title, description, date, 0, 0, priority, Status.TODO);
     }
 
-    //getters and setters
+    // getters and setters
     public String getTitle() {
         return title;
     }
@@ -103,6 +106,19 @@ public class DashboardTask {
 
     public void setCategory(Category category) {
         this.category = category;
+    }
+
+    @Override
+    public LocalDate getDueDate() {
+        if (date == null) {
+            return null;
+        }
+        return date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+    }
+
+    @Override
+    public boolean isCompleted() {
+        return status == Status.COMPLETED;
     }
 
     @Override

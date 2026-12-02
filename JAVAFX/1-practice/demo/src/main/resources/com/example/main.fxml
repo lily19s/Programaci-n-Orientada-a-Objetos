@@ -79,7 +79,7 @@
                <children>
                   <Label prefHeight="43.0" prefWidth="373.0" text="Tablero de Proyectos" />
                   <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-                  <TextField promptText="Buscar tareas.." styleClass="searchBox">
+                  <TextField fx:id="searchField" promptText="Buscar tareas.." styleClass="searchBox">
                      <HBox.margin>
                         <Insets right="20.0" />
                      </HBox.margin>

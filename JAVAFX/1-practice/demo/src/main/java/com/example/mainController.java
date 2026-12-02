@@ -10,18 +10,36 @@ import com.example._models.TeamMember;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
 
 public class mainController {
 
     public static mainController instance;
 
+    private static final String DASHBOARD_VIEW = "/com/example/Dashboard.fxml";
+
+    private String currentView = DASHBOARD_VIEW;
+    private String returnView = DASHBOARD_VIEW;
+
     @FXML
     private StackPane mainContainer;
 
     @FXML
+    private TextField searchField;
+
+    private Runnable searchHandler;
+
+    @FXML
     private void initialize() {
         instance = this;
+
+        searchField.textProperty().addListener((observable, oldText, newText) -> {
+            if (searchHandler != null) {
+                searchHandler.run();
+            }
+        });
+
         laodView("/com/example/Dashboard.fxml");
     }
 
@@ -65,7 +83,9 @@ public class mainController {
 
             newTaskController controller = loader.getController();
             controller.setTask(task);
+            returnView = currentView;
 
+            useSearch(false);
             mainContainer.getChildren().setAll(view);
 
         } catch (IOException e) {
@@ -87,7 +107,9 @@ public class mainController {
 
             newMemberController controller = loader.getController();
             controller.setMember(member);
+            returnView = currentView;
 
+            useSearch(false);
             mainContainer.getChildren().setAll(view);
 
         } catch (IOException e) {
@@ -95,13 +117,56 @@ public class mainController {
         }
     }
 
+    public void showPreviousView() {
+        laodView(returnView);
+    }
+
+    public String getSearchText() {
+        String text = searchField.getText();
+        return text == null ? "" : text.trim().toLowerCase();
+    }
+
+    public void setSearchHandler(Runnable handler) {
+        this.searchHandler = handler;
+    }
+
+    public void clearSearch() {
+        searchField.clear();
+    }
+
+    private void useSearch(boolean visible) {
+        if (!visible) {
+            searchHandler = null;
+            searchField.clear();
+        }
+        searchField.setVisible(visible);
+        searchField.setManaged(visible);
+    }
+
     private void laodView(String taskView) {
 
         try {
 
+            boolean isForm = taskView.endsWith("/newTask.fxml") || taskView.endsWith("/userTeam.fxml");
+            if (isForm) {
+                returnView = currentView;
+            } else {
+                currentView = taskView;
+            }
+
+            boolean searchable = taskView.endsWith("/Dashboard.fxml") || taskView.endsWith("/MyTasks.fxml");
+
+            searchHandler = null;
+            if (!searchable) {
+                searchField.clear();
+            }
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource(taskView));
 
             Parent view = loader.load();
+
+            searchField.setVisible(searchable);
+            searchField.setManaged(searchable);
 
             mainContainer.getChildren().setAll(view);
 

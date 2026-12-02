@@ -1,4 +1,7 @@
-Clean room|Clean the room and organize the desk|HIGH|Fri Nov 20 09:42:21 CST 2026|Pendiente|2|1
-Feed the dogs|Feed the dogs and walk them|LOW|Fri Nov 20 09:42:21 CST 2026|En progreso|3|2
-Wash the dishes|Wash the dishes and put them away|MEDIUM|Fri Nov 20 09:42:21 CST 2026|Completada|4|3
-Do investigation homework|Do investigation homework and submit it|MEDIUM|Fri Nov 20 09:42:21 CST 2026|Pendiente|4|3
+Clean room|Clean the room and organize the desk|HIGH|Sun Nov 29 00:00:00 CST 2026|Pendiente|2|1
+Feed the dogs|Feed the dogs and walk them|LOW|Mon Nov 30 00:00:00 CST 2026|En progreso|3|2
+Wash the dishes|Wash the dishes and put them away|MEDIUM|Fri Nov 27 00:00:00 CST 2026|Completada|4|3
+Do investigation homework|Do investigation homework and submit it|MEDIUM|Fri Nov 27 00:00:00 CST 2026|Pendiente|4|3
+Make the bed|Arranging sheets, blankets, and pillows neatly after waking up.|HIGH|Sat Nov 28 00:00:00 CST 2026|En progreso|0|0
+Sweep the floor| Cleaning dirt or dust off a floor using a broom.|MEDIUM|Thu Nov 26 00:00:00 CST 2026|Completada|0|0
+Día de la Virgen|Ir a visitar a la Virgen.|MEDIUM|Sat Dec 12 00:00:00 CST 2026|Pendiente|0|0

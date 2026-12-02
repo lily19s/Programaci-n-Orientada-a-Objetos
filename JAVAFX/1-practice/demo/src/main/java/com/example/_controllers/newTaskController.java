@@ -242,6 +242,6 @@ public class newTaskController {
     }
 
     private void goBack() {
-        mainController.instance.showDashboard();
+        mainController.instance.showPreviousView();
     }
 }
