@@ -1,8 +1,0 @@
-1|Autenticación OAuth2|Implementar el inicio de sesión con cuentas de Google y GitHub en el portal principal utilizando tokens JWT.|HIGH|2026-12-02|INPROGRESS|3|5
-2|Optimización |Reducir el tiempo de respuesta del endpoint de reportes indexando las tablas de transacciones históricas.|MEDIUM|2026-12-18|TODO|5|4
-3|Rediseño de Dashboard|Actualizar la vista principal de métricas con modo oscuro y gráficos responsivos para dispositivos móviles.|MEDIUM|2026-12-06|COMPLETED|1|2
-4|Configuración de Pipeline CI/CD|Automatizar las pruebas unitarias y el despliegue continuo hacia el entorno de staging en AWS.|HIGH|2026-12-16|INPROGRESS|5|4
-5|Parche de seguridad OpenSSL|Actualizar las dependencias del servidor Linux para mitigar vulnerabilidades críticas detectadas en el último escaneo.|MEDIUM|2026-12-30|COMPLETED|3|1
-6|Pruebas de carga en API|Simular 10,000 peticiones concurrentes en el módulo de pagos para evaluar el límite de estrés del sistema.|HIGH|2026-12-06|TODO|4|1
-7|Migración a Docker|Empaquetar el servicio de notificaciones en un contenedor aislado para estandarizar los entornos de desarrollo.|MEDIUM|2026-12-14|COMPLETED|2|3
-8|Validación de formularios|Agregar reglas estrictas de sanitización de entradas en el registro de clientes para prevenir inyecciones XSS.|HIGH|2026-12-08|TODO|2|2

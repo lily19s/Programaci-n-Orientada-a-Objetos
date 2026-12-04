@@ -1,5 +1,0 @@
-1|Desarrollo Frontend|#FF00FF
-2|Desarrollo Backend|#00FF00
-3|Ciberseguridad|#0000FF
-4|Infraestructura y DevOps|#CC9933
-5|Control de Calidad (QA)|#80334D

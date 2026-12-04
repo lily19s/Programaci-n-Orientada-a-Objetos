@@ -1,5 +1,0 @@
-1|Líder de proyecto|Alejandro Mendoza|alejandro.mendoza@techcorp.io|2
-2|Desarrollador|Valeria Ríos|valeria.rios@techcorp.io|3
-3|Diseñador|Carlos Herrera|carlos.herrera@techcorp.io|4
-4|QA / Pruebas|Sofía Navarro|sofia.navarro@techcorp.io|0
-5|Analista|Diego Morales|diego.morales@techcorp.io|5

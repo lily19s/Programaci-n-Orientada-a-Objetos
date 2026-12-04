@@ -1,5 +1,1 @@
-1|Lily|8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92|ADMIN|Liliana|lcabaesq@techcorp.com|true
-2|@amendoza|8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92|ADMIN|Alejandro Mendoza|alejandro.mendoza@techcorp.io|false
-3|@vrios_dev|8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92|USER|Valeria Ríos|valeria.rios@techcorp.io|false
-4|@cherrera_sec|8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92|ADMIN|Carlos Herrera|carlos.herrera@techcorp.io|false
-5|@dmorales_ops|8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92|USER|Diego Morales|diego.morales@techcorp.io|false
+1|Alex|8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92|ADMIN|Alejandro|asolorio@gmail.com|true
