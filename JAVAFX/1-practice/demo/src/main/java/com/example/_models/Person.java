@@ -1,6 +1,6 @@
 package com.example._models;
 
-public class Person {
+public abstract class Person extends Entity {
 
     private String name;
     private String email;

@@ -27,22 +27,42 @@
                <children>
                   <VBox HBox.hgrow="ALWAYS" styleClass="task-card">
                      <children>
-                        <Label text="Título de la tarea" />
+                        <HBox spacing="3.0">
+                           <children>
+                              <Label text="Título de la tarea" />
+                              <Label styleClass="required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+                           </children>
+                        </HBox>
                         <TextField fx:id="titleField" />
-                        <Label text="Descripción" />
+                        <HBox spacing="3.0">
+                           <children>
+                              <Label text="Descripción" />
+                              <Label styleClass="required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+                           </children>
+                        </HBox>
                         <TextArea fx:id="descriptionField" prefHeight="100.0" wrapText="true" VBox.vgrow="ALWAYS" />
                         <HBox>
                            <children>
                               <VBox prefWidth="150.0">
                                  <children>
-                                    <Label text="Prioridad" />
+                                    <HBox spacing="3.0">
+                                       <children>
+                                          <Label text="Prioridad" />
+                                          <Label styleClass="required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+                                       </children>
+                                    </HBox>
                                     <ComboBox fx:id="priorityBox" prefWidth="150.0" />
                                  </children>
                               </VBox>
                               <Region HBox.hgrow="ALWAYS" />
                               <VBox prefWidth="190.0">
                                  <children>
-                                    <Label text="Fecha límite" />
+                                    <HBox spacing="3.0">
+                                       <children>
+                                          <Label text="Fecha límite" />
+                                          <Label styleClass="required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+                                       </children>
+                                    </HBox>
                                     <DatePicker fx:id="datePicker" prefHeight="27.0" prefWidth="190.0" />
                                  </children>
                               </VBox>

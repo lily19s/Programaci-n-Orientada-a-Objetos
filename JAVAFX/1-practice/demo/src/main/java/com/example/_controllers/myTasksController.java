@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import com.example._core.Data;
+import com.example._core.Session;
 import com.example._enums.Priority;
 import com.example._enums.Status;
 import com.example._models.Category;
@@ -28,7 +29,10 @@ public class myTasksController {
     private ComboBox<String> statusBox, priorityBox, categoryBox, assigneeBox, sortBox;
 
     @FXML
-    private Label totalTasks, resultLabel, emptyLabel;
+    private Label totalTasks, resultLabel, emptyLabel, subtitleLabel;
+
+    @FXML
+    private VBox assigneeFilterBox;
 
     @FXML
     private GridPane tasksContainer;
@@ -45,6 +49,13 @@ public class myTasksController {
 
     @FXML
     private void initialize() {
+
+      
+        if (!Session.isAdmin()) {
+            assigneeFilterBox.setVisible(false);
+            assigneeFilterBox.setManaged(false);
+            subtitleLabel.setText("Busca, filtra y ordena tus tareas asignadas");
+        }
 
         assigneeBox.getItems().addAll("Todos", "Sin asignar");
         for (TeamMember member : Data.members) {
@@ -180,8 +191,10 @@ public class myTasksController {
 
         readFilters();
 
+        ArrayList<DashboardTask> visible = Session.visibleTasks();
+
         ArrayList<DashboardTask> results = new ArrayList<>();
-        for (DashboardTask task : Data.tasks) {
+        for (DashboardTask task : visible) {
             if (matches(task)) {
                 results.add(task);
             }
@@ -217,11 +230,11 @@ public class myTasksController {
         }
 
         totalTasks.setText(String.valueOf(results.size()));
-        resultLabel.setText("Mostrando " + results.size() + " de " + Data.tasks.size() + " tareas");
+        resultLabel.setText("Mostrando " + results.size() + " de " + visible.size() + " tareas");
 
         boolean empty = results.isEmpty();
-        if (Data.tasks.isEmpty()) {
-            emptyLabel.setText("Aún no hay tareas registradas.");
+        if (visible.isEmpty()) {
+            emptyLabel.setText(Session.isAdmin() ? "Aún no hay tareas registradas." : "Aún no tienes tareas asignadas.");
         } else {
             emptyLabel.setText("No se encontraron tareas con los criterios seleccionados.");
         }

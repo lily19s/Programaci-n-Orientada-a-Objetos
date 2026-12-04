@@ -31,7 +31,12 @@
                   <VBox maxWidth="380.0" minWidth="380.0" prefWidth="380.0" styleClass="settings-panel">
                      <children>
                         <Label fx:id="editorTitle" styleClass="panel-title" text="Nueva categoría" />
-                        <Label styleClass="field-label" text="Nombre" />
+                        <HBox spacing="3.0">
+                           <children>
+                              <Label styleClass="field-label" text="Nombre" />
+                              <Label styleClass="field-label required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+                           </children>
+                        </HBox>
                         <TextField fx:id="nameField" promptText="Ej. Diseño" styleClass="settings-input" />
                         <Label styleClass="field-label" text="Color" />
                         <ColorPicker fx:id="colorPicker" styleClass="settings-color" />

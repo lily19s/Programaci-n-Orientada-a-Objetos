@@ -3,8 +3,10 @@
 <?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
@@ -27,13 +29,23 @@
                      <children>
                         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="Nombre completo" />
+                              <HBox spacing="3.0">
+                                 <children>
+                                    <Label text="Nombre completo" />
+                                    <Label styleClass="required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+                                 </children>
+                              </HBox>
                               <TextField fx:id="nameField" promptText="Ej. Ana López" />
                            </children>
                         </VBox>
                         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="Correo electrónico" />
+                              <HBox spacing="3.0">
+                                 <children>
+                                    <Label text="Correo electrónico" />
+                                    <Label styleClass="required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+                                 </children>
+                              </HBox>
                               <TextField fx:id="emailField" promptText="correo@ejemplo.com" />
                            </children>
                         </VBox>
@@ -41,8 +53,76 @@
                   </HBox>
                   <VBox spacing="6.0">
                      <children>
-                        <Label text="Rol" />
+                        <HBox spacing="3.0">
+                           <children>
+                              <Label text="Rol" />
+                              <Label styleClass="required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+                           </children>
+                        </HBox>
                         <ComboBox fx:id="roleBox" prefWidth="300.0" promptText="Selecciona un rol" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+            <VBox styleClass="task-card">
+               <children>
+                  <CheckBox fx:id="accessCheck" mnemonicParsing="false" text="Dar acceso a la aplicación (inicio de sesión)" />
+                  <Label fx:id="accessInfo" />
+                  <VBox fx:id="accessFields" spacing="10.0">
+                     <children>
+                        <HBox spacing="20.0">
+                           <children>
+                              <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <HBox spacing="3.0">
+                                       <children>
+                                          <Label text="Usuario" />
+                                          <Label styleClass="required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+                                       </children>
+                                    </HBox>
+                                    <TextField fx:id="usernameField" promptText="Ej. ana.lopez" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <HBox spacing="3.0">
+                                       <children>
+                                          <Label text="Tipo de acceso" />
+                                          <Label styleClass="required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+                                       </children>
+                                    </HBox>
+                                    <ComboBox fx:id="accessRoleBox" prefWidth="300.0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox spacing="20.0">
+                           <children>
+                              <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <HBox spacing="3.0">
+                                       <children>
+                                          <Label text="Contraseña" />
+                                          <Label styleClass="required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+                                       </children>
+                                    </HBox>
+                                    <PasswordField fx:id="passwordField" promptText="Mínimo 6 caracteres" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <HBox spacing="3.0">
+                                       <children>
+                                          <Label text="Confirmar contraseña" />
+                                          <Label styleClass="required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+                                       </children>
+                                    </HBox>
+                                    <PasswordField fx:id="confirmField" promptText="Repite la contraseña" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <Label fx:id="accessHint" wrapText="true" />
                      </children>
                   </VBox>
                </children>
@@ -65,6 +145,7 @@
             <Label styleClass="tips-text" text="- Usa el nombre con el que se le conoce en el equipo." wrapText="true" />
             <Label styleClass="tips-text" text="- El correo debe ser único: no se pueden repetir." wrapText="true" />
             <Label styleClass="tips-text" text="- Si cambias el nombre, se actualiza en sus tareas." wrapText="true" />
+            <Label styleClass="tips-text" text="- Con acceso, el miembro podrá iniciar sesión en TaskFlow." wrapText="true" />
          </children>
          <styleClass>
             <String fx:value="tips-card" />

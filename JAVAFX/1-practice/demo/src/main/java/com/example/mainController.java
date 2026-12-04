@@ -4,13 +4,17 @@ import java.io.IOException;
 
 import com.example._controllers.newMemberController;
 import com.example._controllers.newTaskController;
+import com.example._core.Session;
 import com.example._models.DashboardTask;
 import com.example._models.TeamMember;
+import com.example._models.User;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
 public class mainController {
@@ -28,11 +32,19 @@ public class mainController {
     @FXML
     private TextField searchField;
 
+    @FXML
+    private Label userInitials, userName, userRole;
+
+    @FXML
+    private HBox teamMenu, settingsMenu;
+
     private Runnable searchHandler;
 
     @FXML
     private void initialize() {
         instance = this;
+
+        applySession();
 
         searchField.textProperty().addListener((observable, oldText, newText) -> {
             if (searchHandler != null) {
@@ -41,6 +53,39 @@ public class mainController {
         });
 
         laodView("/com/example/Dashboard.fxml");
+    }
+
+    
+    private void applySession() {
+        refreshUser();
+
+        boolean admin = Session.isAdmin();
+        teamMenu.setVisible(admin);
+        teamMenu.setManaged(admin);
+        settingsMenu.setVisible(admin);
+        settingsMenu.setManaged(admin);
+    }
+
+    
+    public void refreshUser() {
+        User user = Session.getCurrentUser();
+        if (user != null) {
+            userInitials.setText(user.getInitials());
+            userName.setText(user.getName());
+            userRole.setText(user.getRole().toString());
+        }
+    }
+
+    private boolean isAdminView(String view) {
+        return view.endsWith("/Team.fxml")
+                || view.endsWith("/Settings.fxml")
+                || view.endsWith("/userTeam.fxml");
+    }
+
+    @FXML
+    private void logout() {
+        Session.logout();
+        App.showLogin();
     }
 
     @FXML
@@ -99,6 +144,10 @@ public class mainController {
 
     public void showEditMember(TeamMember member) {
 
+        if (!Session.isAdmin()) {
+            return;
+        }
+
         try {
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/userTeam.fxml"));
@@ -144,6 +193,11 @@ public class mainController {
     }
 
     private void laodView(String taskView) {
+
+        
+        if (isAdminView(taskView) && !Session.isAdmin()) {
+            taskView = DASHBOARD_VIEW;
+        }
 
         try {
 

@@ -3,11 +3,13 @@ package com.example._models;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
+import java.util.List;
 
+import com.example._core.RecordUtil;
 import com.example._enums.Priority;
 import com.example._enums.Status;
 
-public class DashboardTask implements Schedulable {
+public class DashboardTask extends Entity implements Schedulable {
 
     private String title;
     private String description;
@@ -98,6 +100,7 @@ public class DashboardTask implements Schedulable {
 
     public void setAssignee(TeamMember assignee) {
         this.assignee = assignee;
+        this.userID = (assignee == null) ? 0 : assignee.getId();
     }
 
     public Category getCategory() {
@@ -106,6 +109,7 @@ public class DashboardTask implements Schedulable {
 
     public void setCategory(Category category) {
         this.category = category;
+        this.categoryID = (category == null) ? 0 : category.getId();
     }
 
     @Override
@@ -119,6 +123,42 @@ public class DashboardTask implements Schedulable {
     @Override
     public boolean isCompleted() {
         return status == Status.COMPLETED;
+    }
+
+    @Override
+    public String toRecord() {
+        return RecordUtil.join(
+                getId(),
+                title,
+                description,
+                priority.name(),
+                getDueDate(),
+                status.name(),
+                category == null ? 0 : category.getId(),
+                assignee == null ? 0 : assignee.getId());
+    }
+
+    public static DashboardTask fromRecord(String[] f, List<Category> categories, List<TeamMember> members) {
+        Date date = Date.from(LocalDate.parse(f[4]).atStartOfDay(ZoneId.systemDefault()).toInstant());
+
+        DashboardTask task = new DashboardTask(f[1], f[2], date, 0, 0,
+                Priority.valueOf(f[3]), Status.valueOf(f[5]));
+        task.setId(Integer.parseInt(f[0]));
+
+        int categoryId = Integer.parseInt(f[6]);
+        for (Category category : categories) {
+            if (category.getId() == categoryId) {
+                task.setCategory(category);
+            }
+        }
+
+        int memberId = Integer.parseInt(f[7]);
+        for (TeamMember member : members) {
+            if (member.getId() == memberId) {
+                task.setAssignee(member);
+            }
+        }
+        return task;
     }
 
     @Override

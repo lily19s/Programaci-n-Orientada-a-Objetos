@@ -44,17 +44,22 @@
                   <Label onMouseClicked="#showCalendar" text="Calendario" />
                </children>
             </HBox>
-            <HBox onMouseClicked="#showTeam" styleClass="menuItem">
+            <HBox fx:id="teamMenu" onMouseClicked="#showTeam" styleClass="menuItem">
                <children>
                   <Label onMouseClicked="#showTeam" text="Equipo" />
                </children>
             </HBox>
-            <HBox onMouseClicked="#showSettings" styleClass="menuItem">
+            <HBox fx:id="settingsMenu" onMouseClicked="#showSettings" styleClass="menuItem">
                <children>
                   <Label onMouseClicked="#showSettings" text="Configuración" />
                </children>
             </HBox>
             <Region VBox.vgrow="ALWAYS" />
+            <HBox onMouseClicked="#logout" styleClass="menuItem">
+               <children>
+                  <Label onMouseClicked="#logout" text="Cerrar sesión" />
+               </children>
+            </HBox>
             <Region styleClass="divisor">
                <VBox.margin>
                   <Insets bottom="15.0" left="-20.0" right="-20.0" />
@@ -64,7 +69,7 @@
                <children>
                   <HBox prefHeight="100.0" prefWidth="200.0" styleClass="bubble">
                      <children>
-                        <Label text="LC" textFill="WHITE" />
+                        <Label fx:id="userInitials" text="LC" textFill="WHITE" />
                      </children>
                      <HBox.margin>
                         <Insets left="15.0" right="15.0" />
@@ -72,8 +77,8 @@
                   </HBox>
                   <VBox prefHeight="200.0" prefWidth="100.0" styleClass="info">
                      <children>
-                        <Label text="Lily Caballero" />
-                        <Label styleClass="subLabel" text="Administrador" />
+                        <Label fx:id="userName" text="Lily Caballero" />
+                        <Label fx:id="userRole" styleClass="subLabel" text="Administrador" />
                      </children>
                   </VBox>
                </children>

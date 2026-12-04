@@ -11,7 +11,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
-import com.example._core.Data;
+import com.example._core.Session;
 import com.example._models.CalendarCell;
 import com.example._models.CalendarMonth;
 import com.example._models.DashboardTask;
@@ -21,6 +21,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -29,6 +30,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 
 public class calendarController {
 
@@ -183,7 +185,7 @@ public class calendarController {
             calendarGrid.add(weekDay, i, 0);
         }
 
-        CalendarMonth month = new CalendarMonth(currentMonth, Data.tasks);
+        CalendarMonth month = new CalendarMonth(currentMonth, Session.visibleTasks());
         List<CalendarCell> cells = month.getCells();
 
         int weeks = cells.size() / 7;
@@ -234,9 +236,20 @@ public class calendarController {
 
         Label number = new Label(cell.getLabel());
         number.getStyleClass().add("day-number");
-        box.getChildren().add(number);
 
         List<DashboardTask> tasks = sortByPriority(cell.getTasks());
+
+        HBox header = new HBox(number);
+        header.setMinHeight(Region.USE_PREF_SIZE);
+        if (tasks.stream().anyMatch(DashboardTask::isOverdue)) {
+            Region spacer = new Region();
+            HBox.setHgrow(spacer, Priority.ALWAYS);
+            Label warning = new Label("\u26A0");
+            warning.getStyleClass().add("day-warning");
+            header.getChildren().addAll(spacer, warning);
+        }
+        box.getChildren().add(header);
+
         for (int i = 0; i < tasks.size() && i < MAX_CHIPS; i++) {
             box.getChildren().add(buildChip(tasks.get(i)));
         }
@@ -272,6 +285,12 @@ public class calendarController {
         chip.setMinWidth(0);
         chip.setMaxWidth(Double.MAX_VALUE);
 
+        Tooltip tooltip = new Tooltip(task.getTitle() + "\n" + task.getStatus());
+        tooltip.setShowDelay(Duration.millis(200));
+        tooltip.setWrapText(true);
+        tooltip.setMaxWidth(260);
+        chip.setTooltip(tooltip);
+
         if (task.isCompleted()) {
             chip.getStyleClass().add("chip-done");
         } else if (task.isOverdue()) {
@@ -292,7 +311,7 @@ public class calendarController {
         int overdue = 0;
 
         List<DashboardTask> dayList = new ArrayList<>();
-        for (DashboardTask task : Data.tasks) {
+        for (DashboardTask task : Session.visibleTasks()) {
             if (task.isDueOn(selectedDate)) {
                 dayList.add(task);
             }

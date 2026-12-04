@@ -1,0 +1,44 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Diagnose Maven build",
+			"type": "shell",
+			"command": "C:\\Users\\cabal\\.m2\\wrapper\\dists\\apache-maven-3.6.3-bin\\1iopthnavndlasol9gbrbg6bf2\\apache-maven-3.6.3\\bin\\mvn.cmd",
+			"args": [
+				"-f",
+				"demo\\pom.xml",
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "mvn compile",
+			"type": "shell",
+			"command": "C:\\Users\\cabal\\.m2\\wrapper\\dists\\apache-maven-3.6.3-bin\\1iopthnavndlasol9gbrbg6bf2\\apache-maven-3.6.3\\bin\\mvn.cmd",
+			"args": [
+				"-f",
+				"demo\\pom.xml",
+				"compile"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run JavaFX app",
+			"type": "shell",
+			"command": "C:\\Users\\cabal\\.m2\\wrapper\\dists\\apache-maven-3.6.3-bin\\1iopthnavndlasol9gbrbg6bf2\\apache-maven-3.6.3\\bin\\mvn.cmd",
+			"args": [
+				"-f",
+				"demo\\pom.xml",
+				"javafx:run"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "run"
+		}
+	]
+}

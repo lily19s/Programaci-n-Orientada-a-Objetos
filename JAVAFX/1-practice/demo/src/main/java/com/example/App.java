@@ -1,12 +1,8 @@
 package com.example;
 
 import java.io.IOException;
-import java.util.Date;
 
 import com.example._core.Data;
-import com.example._enums.Priority;
-import com.example._enums.Status;
-import com.example._models.DashboardTask;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -14,18 +10,36 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-
 public class App extends Application {
 
-    private static Scene scene;
+    private static Stage stage;
 
     @Override
-    public void start(Stage stage) throws IOException {
+    public void start(Stage primaryStage) throws IOException {
 
-        scene = new Scene(loadFXML("/com/example/primary.fxml"));
-        stage.setScene(scene);
+        stage = primaryStage;
+        stage.setTitle("TaskFlow");
+
+        String firstView = Data.needsSetup() ? "/com/example/setup.fxml" : "/com/example/login.fxml";
+        stage.setScene(new Scene(loadFXML(firstView)));
         stage.setMaximized(true);
         stage.show();
+    }
+
+    public static void showLogin() {
+        setRoot("/com/example/login.fxml");
+    }
+
+    public static void showMain() {
+        setRoot("/com/example/primary.fxml");
+    }
+
+    private static void setRoot(String resourcePath) {
+        try {
+            stage.getScene().setRoot(loadFXML(resourcePath));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     private static Parent loadFXML(String resourcePath) throws IOException {
@@ -33,57 +47,16 @@ public class App extends Application {
         return fxmlLoader.load();
     }
 
+    @Override
+    public void stop() {
+        Data.save();
+    }
+
     public static void main(String[] args) {
 
-       
+        Data.load();
 
-        DashboardTask test = new DashboardTask(
-                "Clean room",
-                "Clean the room and organize the desk",
-                new Date(),
-                1,
-                2,
-                Priority.HIGH,
-                Status.TODO
-        );
-
-        DashboardTask test2 = new DashboardTask(
-                "Feed the dogs",
-                "Feed the dogs and walk them",
-                new Date(),
-                2,
-                3,
-                Priority.LOW,
-                Status.INPROGRESS
-        );
-
-         DashboardTask test3 = new DashboardTask(
-                "Wash the dishes",
-                "Wash the dishes and put them away",
-                new Date(),
-                3,
-                4,
-                Priority.MEDIUM,
-                Status.COMPLETED
-        );
-
-         DashboardTask test4 = new DashboardTask(
-                "Do investigation homework",
-                "Do investigation homework and submit it",
-                new Date(),
-                3,
-                4,
-                Priority.MEDIUM,
-                Status.TODO
-        );
-
-        Data.tasks.add(test);
-        Data.tasks.add(test2);
-        Data.tasks.add(test3);
-        Data.tasks.add(test4);
-
-       launch();
-
+        launch();
     }
 
 }

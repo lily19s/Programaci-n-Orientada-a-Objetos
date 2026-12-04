@@ -139,3 +139,10 @@
   -fx-padding: 2px 8px;
   -fx-background-radius: 6px;
 }
+
+.day-warning {
+  -fx-text-fill: #dc2626;
+  -fx-font-size: 13px;
+  -fx-font-weight: bold;
+  -fx-padding: 0 4 0 0;
+}

@@ -18,6 +18,7 @@
                   <Label fx:id="totalMembers" styleClass="team-count" text="0" />
                   <Region HBox.hgrow="ALWAYS" />
                   <TextField fx:id="searchField" promptText="Buscar por correo..." styleClass="team-search" />
+                  <Button fx:id="accountButton" mnemonicParsing="false" onAction="#editMyAccount" styleClass="btn-account" text="Mi cuenta" />
                   <Button mnemonicParsing="false" onAction="#showNewMember" styleClass="btn-new-member" text="+ Nuevo miembro" />
                </children>
             </HBox>

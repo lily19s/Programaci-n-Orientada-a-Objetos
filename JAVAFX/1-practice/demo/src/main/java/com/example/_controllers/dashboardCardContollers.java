@@ -4,6 +4,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import com.example._core.ColorUtil;
+import com.example._core.Data;
 import com.example._enums.Status;
 import com.example._models.Category;
 import com.example._models.DashboardTask;
@@ -115,6 +116,7 @@ public class dashboardCardContollers {
         }
 
         task.setStatus(newStatus);
+        Data.save();
 
         if (onStatusChanged != null) {
 

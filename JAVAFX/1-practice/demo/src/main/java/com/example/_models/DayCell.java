@@ -12,7 +12,7 @@ public class DayCell extends CalendarCell {
     public DayCell(LocalDate date) {
         this.date = date;
     }
-//
+
     public boolean addIfDue(DashboardTask task) {
         if (task.isDueOn(date)) {
             tasks.add(task);

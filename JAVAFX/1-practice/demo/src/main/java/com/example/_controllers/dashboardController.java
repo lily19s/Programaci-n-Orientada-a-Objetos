@@ -3,6 +3,7 @@ package com.example._controllers;
 import java.io.IOException;
 
 import com.example._core.Data;
+import com.example._core.Session;
 import com.example._enums.Status;
 import com.example._models.DashboardTask;
 import com.example.mainController;
@@ -45,7 +46,7 @@ public class dashboardController {
 
         String text = mainController.instance.getSearchText();
 
-        for (DashboardTask task : Data.tasks) {
+        for (DashboardTask task : Session.visibleTasks()) {
 
             if (!text.isEmpty()
                     && (task.getTitle() == null || !task.getTitle().toLowerCase().contains(text))) {
@@ -148,6 +149,7 @@ public class dashboardController {
                     DashboardTask task = Data.tasks.get(index);
 
                     task.setStatus(status);
+                    Data.save();
                     success = true;
 
                 } catch (NumberFormatException | IndexOutOfBoundsException e) {

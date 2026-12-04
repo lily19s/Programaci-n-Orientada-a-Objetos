@@ -1,3 +1,8 @@
+
+.border-pane {
+  -fx-font-family: "Segoe UI", "Inter", sans-serif;
+}
+
 .sidebar {
   -fx-background-color: #122543;
   -fx-padding: 20px 20px;
@@ -22,7 +27,7 @@
 
 .sidebar .menuItem {
   -fx-pref-height: 20px;
-  -fx-alignment: left;
+  -fx-alignment: center-left;
   -fx-padding: 15px;
 }
 

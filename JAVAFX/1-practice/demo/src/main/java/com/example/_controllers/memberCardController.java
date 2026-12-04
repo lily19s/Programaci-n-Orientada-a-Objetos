@@ -3,6 +3,7 @@ package com.example._controllers;
 import java.util.Optional;
 
 import com.example._core.Data;
+import com.example._core.Session;
 import com.example._models.TeamMember;
 import com.example.mainController;
 
@@ -37,13 +38,22 @@ public class memberCardController {
 
     @FXML
     private void deleteMember() {
+        if (member.getUser() != null && member.getUser() == Session.getCurrentUser()) {
+            Alert own = new Alert(Alert.AlertType.WARNING);
+            own.setTitle("Eliminar miembro");
+            own.setHeaderText("No puedes eliminar tu propia cuenta");
+            own.showAndWait();
+            return;
+        }
+
         int total = Data.countTasksOf(member);
 
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
         confirm.setTitle("Eliminar miembro");
         confirm.setHeaderText("¿Estás seguro de eliminar a este miembro?");
         confirm.setContentText(member.getName() + " tiene " + total
-                + " tarea(s) asignada(s). ");
+                + " tarea(s) asignada(s). "
+                + (member.hasAccess() ? "También se eliminará su acceso a la aplicación." : ""));
 
         Optional<ButtonType> result = confirm.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {

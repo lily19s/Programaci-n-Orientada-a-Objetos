@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="600.0" prefWidth="1000.0" styleClass="login-root" stylesheets="@styles/login.css" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example._controllers.loginController">
+   <children>
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="420.0" styleClass="login-card">
+         <children>
+            <HBox styleClass="login-logo">
+               <children>
+                  <Label text="Task" />
+                  <Label styleClass="labelFlow" text="Flow" />
+               </children>
+            </HBox>
+            <Label styleClass="login-title" text="Iniciar sesión" />
+            <Label styleClass="login-subtitle" text="Ingresa tus credenciales para continuar" />
+            <HBox spacing="3.0">
+               <children>
+                  <Label styleClass="field-label" text="Usuario" />
+                  <Label styleClass="field-label required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+               </children>
+            </HBox>
+            <TextField fx:id="usernameField" onAction="#login" promptText="Tu usuario" styleClass="login-field" />
+            <HBox spacing="3.0">
+               <children>
+                  <Label styleClass="field-label" text="Contraseña" />
+                  <Label styleClass="field-label required-star" style="-fx-text-fill: #dc2626; -fx-font-size: 16px; -fx-font-weight: bold;" text="*" />
+               </children>
+            </HBox>
+            <PasswordField fx:id="passwordField" onAction="#login" promptText="Tu contraseña" styleClass="login-field" />
+            <Label fx:id="errorLabel" managed="false" styleClass="login-error" visible="false" wrapText="true" />
+            <Button defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#login" styleClass="login-button" text="Entrar" />
+         </children>
+      </VBox>
+   </children>
+</StackPane>

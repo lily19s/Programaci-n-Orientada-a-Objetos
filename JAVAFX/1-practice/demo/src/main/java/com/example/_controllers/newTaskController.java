@@ -1,13 +1,12 @@
 package com.example._controllers;
 
-import java.io.IOException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
 import java.util.Optional;
 
 import com.example._core.Data;
-import com.example._core.DataFile;
+import com.example._core.Session;
 import com.example._enums.Priority;
 import com.example._enums.Status;
 import com.example._models.Category;
@@ -62,10 +61,15 @@ public class newTaskController {
         statusBox.getItems().addAll(Status.values());
         statusBox.setValue(Status.TODO);
 
-        
-        assigneeBox.getItems().add("Sin asignar");
-        for (TeamMember member : Data.members) {
-            assigneeBox.getItems().add(member.toString());
+        if (Session.isAdmin()) {
+            assigneeBox.getItems().add("Sin asignar");
+            for (TeamMember member : Data.members) {
+                assigneeBox.getItems().add(member.toString());
+            }
+        } else {
+            TeamMember me = Session.getCurrentMember();
+            assigneeBox.getItems().add(me == null ? "Sin asignar" : me.toString());
+            assigneeBox.setDisable(true);
         }
         assigneeBox.getSelectionModel().select(0);
 
@@ -105,8 +109,9 @@ public class newTaskController {
 
         statusBox.setValue(task.getStatus());
 
-       
-        assigneeBox.getSelectionModel().select(Data.members.indexOf(task.getAssignee()) + 1);
+        if (Session.isAdmin()) {
+            assigneeBox.getSelectionModel().select(Data.members.indexOf(task.getAssignee()) + 1);
+        }
 
         
         categoryBox.getSelectionModel().select(Data.categories.indexOf(task.getCategory()) + 1);
@@ -143,8 +148,13 @@ public class newTaskController {
 
         Status status = statusBox.getValue();
 
-        int position = assigneeBox.getSelectionModel().getSelectedIndex();
-        TeamMember assignee = (position <= 0) ? null : Data.members.get(position - 1);
+        TeamMember assignee;
+        if (Session.isAdmin()) {
+            int position = assigneeBox.getSelectionModel().getSelectedIndex();
+            assignee = (position <= 0) ? null : Data.members.get(position - 1);
+        } else {
+            assignee = (editTask == null) ? Session.getCurrentMember() : editTask.getAssignee();
+        }
 
         int categoryPosition = categoryBox.getSelectionModel().getSelectedIndex();
         Category category = (categoryPosition <= 0) ? null : Data.categories.get(categoryPosition - 1);
@@ -154,16 +164,8 @@ public class newTaskController {
             DashboardTask newTask = new DashboardTask(title, description, date, 0, 0, priority, status);
             newTask.setAssignee(assignee);
             newTask.setCategory(category);
-            Data.tasks.add(newTask);
+            Data.addTask(newTask);
 
-            try {
-
-                DataFile.saveTask(Data.tasks);
-                
-            } catch (IOException e) {
-                System.out.println("Error: " + e.getMessage());
-            }
-            
         } 
         else {
             editTask.setTitle(title);
@@ -173,6 +175,7 @@ public class newTaskController {
             editTask.setStatus(status);
             editTask.setAssignee(assignee);
             editTask.setCategory(category);
+            Data.save();
         }
 
         goBack();
@@ -196,7 +199,7 @@ public class newTaskController {
 
         Optional<ButtonType> result = confirm.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
-            Data.tasks.remove(editTask);
+            Data.removeTask(editTask);
             goBack();
         }
     }

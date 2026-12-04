@@ -176,3 +176,8 @@
   -fx-background-color: #ede0fc;
   -fx-text-fill: #673ab7;
 }
+
+.card .date.overdue {
+  -fx-text-fill: #d32f2f;
+  -fx-font-weight: bold;
+}

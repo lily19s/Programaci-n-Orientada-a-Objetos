@@ -119,3 +119,7 @@
   -fx-font-size: 14px;
   -fx-text-fill: #94a3b8;
 }
+
+.field-label.required-star {
+  -fx-text-fill: #dc2626;
+}

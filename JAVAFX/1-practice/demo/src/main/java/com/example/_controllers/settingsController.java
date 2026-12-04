@@ -142,11 +142,12 @@ public class settingsController {
         String color = ColorUtil.toHex(colorPicker.getValue());
 
         if (editCategory == null) {
-            Data.categories.add(new Category(name, color));
+            Data.addCategory(new Category(name, color));
         } else {
            
             editCategory.setName(name);
             editCategory.setColor(color);
+            Data.save();
         }
 
         clearForm();

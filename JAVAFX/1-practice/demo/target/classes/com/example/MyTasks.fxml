@@ -28,7 +28,7 @@
                               <Label fx:id="totalTasks" alignment="CENTER" minWidth="26.0" minHeight="26.0" styleClass="mytasks-count" text="0" />
                            </children>
                         </HBox>
-                        <Label styleClass="mytasks-subtitle" text="Busca, filtra y ordena las tareas del equipo" />
+                        <Label fx:id="subtitleLabel" styleClass="mytasks-subtitle" text="Busca, filtra y ordena las tareas del equipo" />
                      </children>
                   </VBox>
                   <Region HBox.hgrow="ALWAYS" />
@@ -64,7 +64,7 @@
                               <ComboBox fx:id="categoryBox" maxWidth="Infinity" minHeight="36.0" styleClass="filter-combo" />
                            </children>
                         </VBox>
-                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <VBox fx:id="assigneeFilterBox" spacing="6.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label styleClass="filter-label" text="Responsable" />
                               <ComboBox fx:id="assigneeBox" maxWidth="Infinity" minHeight="36.0" styleClass="filter-combo" />

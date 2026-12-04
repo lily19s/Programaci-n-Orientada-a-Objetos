@@ -65,6 +65,21 @@ team-search {
   -fx-background-color: #1566cc;
 }
 
+.btn-account {
+  -fx-background-color: white;
+  -fx-background-radius: 10px;
+  -fx-border-color: #1b79f2;
+  -fx-border-radius: 10px;
+  -fx-text-fill: #1b79f2;
+  -fx-font-size: 14px;
+  -fx-padding: 10px 18px;
+  -fx-cursor: hand;
+}
+
+.btn-account:hover {
+  -fx-background-color: #eef5ff;
+}
+
 .empty-label {
   -fx-font-size: 14px;
   -fx-text-fill: #94a3b8;
